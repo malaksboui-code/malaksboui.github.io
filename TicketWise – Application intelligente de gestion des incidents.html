@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TicketWise – Application intelligente de gestion des incidents</title>
+<meta name="claude:search" content="Site de présentation du projet TicketWise, une application de helpdesk avec IA pour les entreprises. Il suit sept étapes de conception : idée, fonctionnalités, approche IA, données, schéma, scénario et responsabilité, puis le modèle économique. Page colorée et sobre.">
+<style>:root{padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<meta name="description" content="TicketWise : plateforme helpdesk multi-entreprises avec IA (multi-agents + RAG). Projet Digital Marketing, Malak Sboui, ESSECT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8ff;--ink:#1b1b3a;--mut:#555a78;--card:#fff;
+--c1:#ff6b57;--c2:#0fb5a5;--c3:#7b5cff;--c4:#f5a800;--c5:#2f80ff;--c6:#ff4f9a;--c7:#27ae60;
+--h:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--b:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 var(--b);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--c3);outline-offset:3px}
+.w{max-width:1020px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--h);line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,6.5vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:800}
+h3{font-size:1.12rem;font-weight:600;margin-bottom:6px}
+p,li{color:var(--mut)}
+b{color:var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:rgba(246,248,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e2e6f6}
+nav .w{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:500;font-size:.9rem;padding:6px 12px;border-radius:99px}
+nav a:hover{background:#fff}
+nav a i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--c)}
+nav .logo{font-family:var(--h);font-weight:800;font-size:1.15rem;margin-right:10px}
+.hero{padding:64px 0 44px}
+.hero p.lead{font-size:1.15rem;color:var(--ink);max-width:62ch;margin:20px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{background:var(--c);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:99px}
+.by{margin-top:22px;font-size:.92rem}
+section{padding:52px 0}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.num{flex:none;width:58px;height:58px;border-radius:18px;background:var(--c);color:#fff;font:800 1.7rem var(--h);display:grid;place-items:center}
+.head small{display:block;color:var(--c);font-weight:600;font-size:.9rem}
+.tint{background:color-mix(in srgb,var(--c) 9%,#fff)}
+.band{border-radius:28px;padding:36px 30px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border-radius:18px;padding:22px;border-top:5px solid var(--c);box-shadow:0 2px 14px rgba(27,27,58,.06)}
+.card p,.card li{font-size:.96rem}
+.card ul{padding-left:18px}
+.pill{display:inline-block;background:var(--c);color:#fff;font-weight:600;border-radius:99px;padding:6px 16px;margin-bottom:14px}
+.note{margin-top:18px;background:#fff;border-left:6px solid var(--c);border-radius:12px;padding:16px 18px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:.94rem;margin:16px 0}
+th{background:var(--c);color:#fff;text-align:left;font-weight:600}
+th,td{padding:11px 14px;vertical-align:top}
+td{color:var(--mut);border-bottom:1px solid #eceffa}
+td:first-child{color:var(--ink);font-weight:600}
+.scroll{overflow-x:auto}
+.flow{display:flex;flex-direction:column;gap:0;max-width:620px;margin:0 auto}
+.node{background:#fff;border-radius:16px;padding:14px 18px;border-left:8px solid var(--n);box-shadow:0 2px 14px rgba(27,27,58,.06)}
+.node b{color:var(--n)}
+.node p{font-size:.94rem}
+.arrow{text-align:center;color:var(--c);font-size:1.5rem;line-height:1.3}
+.steps{list-style:none;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;background:#fff;border-radius:16px;padding:16px 18px;color:var(--mut)}
+.steps span{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center}
+.result{margin-top:16px;background:var(--c);color:#fff;border-radius:16px;padding:18px 20px;font-weight:500}
+.result b{color:#fff}
+footer{padding:40px 0 60px;text-align:center;color:var(--mut);font-size:.92rem}
+@media(max-width:820px){.grid,.g2{grid-template-columns:1fr}.band{padding:26px 18px}.hero{padding-top:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+<span class="logo">TicketWise</span>
+<a href="#e1" style="--c:var(--c1)"><i></i>Idée</a>
+<a href="#e2" style="--c:var(--c2)"><i></i>Fonctionnalités</a>
+<a href="#e3" style="--c:var(--c3)"><i></i>Approche IA</a>
+<a href="#e4" style="--c:var(--c4)"><i></i>Données</a>
+<a href="#e5" style="--c:var(--c5)"><i></i>Schéma</a>
+<a href="#e6" style="--c:var(--c6)"><i></i>Scénario</a>
+<a href="#e7" style="--c:var(--c7)"><i></i>Responsabilité</a>
+<a href="#bonus" style="--c:var(--c1)"><i></i>Modèle économique</a>
+</div></nav>
+
+<header class="hero"><div class="w">
+<h1>TicketWise</h1>
+<p class="lead" style="font-family:var(--h);font-size:1.5rem;font-weight:600;margin-bottom:8px">Application intelligente de gestion des incidents et de l’assistance</p>
+<p class="lead">Une plateforme web de support (helpdesk) utilisable par n’importe quelle entreprise, comme un ERP : le noyau est le même pour tous, et chaque entreprise paie pour l’adapter à son organisation (catégories, priorités, délais, modules, langues, logo). L’IA classe les tickets, propose des solutions tirées de l’historique de l’entreprise et alerte avant qu’un délai soit dépassé. Le technicien garde toujours la décision finale.</p>
+<div class="chips">
+<a href="#e1" style="--c:var(--c1)">1 Idée</a><a href="#e2" style="--c:var(--c2)">2 Fonctionnalités</a><a href="#e3" style="--c:var(--c3)">3 Approche IA</a><a href="#e4" style="--c:var(--c4)">4 Données</a><a href="#e5" style="--c:var(--c5)">5 Schéma</a><a href="#e6" style="--c:var(--c6)">6 Scénario</a><a href="#e7" style="--c:var(--c7)">7 Responsabilité</a>
+</div>
+<p class="by">Malak Sboui · 2ᵉ année Informatique de Gestion (E-Business), ESSECT · Digital Marketing, chapitre 2 : de l’idéation à la conception d’une application intelligente</p>
+</div></header>
+
+<main>
+<section id="e1" style="--c:var(--c1)"><div class="w">
+<div class="head"><div class="num">1</div><div><small>Étape 1</small><h2>Du problème à l’idée</h2></div></div>
+<div class="band tint">
+<div class="grid">
+<div class="card"><h3>Problème</h3><p>Les incidents (panne réseau, imprimante bloquée, sauvegarde ratée, accès refusé) arrivent en grand nombre. Le tri est fait à la main, les mêmes pannes sont résolues plusieurs fois, et les demandes urgentes se perdent parmi des centaines de tickets (plus de 300 sur l’outil observé).</p></div>
+<div class="card"><h3>Cible</h3><p>PME et grandes entreprises (banques, hôtels, industrie, administrations) qui ont un service informatique ou client : employés demandeurs, techniciens, responsables de service.</p></div>
+<div class="card"><h3>Solution</h3><p>Une plateforme multi-entreprises où l’employé décrit son problème en quelques mots. L’application classe le ticket, fixe sa priorité, suggère une solution à partir de l’historique et suit les délais.</p></div>
+</div>
+<div class="note"><b>Le nom :</b> « ticket » + « wise » (sage), un nom court qui évoque la mission : traiter chaque ticket intelligemment.<br><b>En une phrase :</b> les entreprises perdent du temps à trier et à résoudre des tickets déjà résolus ; TicketWise classe les tickets et propose des solutions adaptées à chaque entreprise.</div>
+</div></div></section>
+
+<section id="e2" style="--c:var(--c2)"><div class="w">
+<div class="head"><div class="num">2</div><div><small>Étape 2</small><h2>Fonctionnalités et originalité</h2></div></div>
+<div class="band tint">
+<div class="grid">
+<div class="card"><h3>Classer et prioriser</h3><p>Catégorie, priorité et technicien conseillé, à partir de la description du ticket.</p></div>
+<div class="card"><h3>Suggérer une solution</h3><p>Retrouve les tickets similaires déjà résolus et les procédures de l’entreprise.</p></div>
+<div class="card"><h3>Suivre les délais</h3><p>Tableau de bord, alerte avant dépassement, statistiques par technicien et par catégorie.</p></div>
+</div>
+<h3 style="margin:28px 0 12px">Ce qui rend TicketWise original</h3>
+<div class="grid">
+<div class="card"><p>Contrairement à un outil classique (type GLPI) où tout est manuel, TicketWise <b>apprend de l’historique réel</b> de chaque entreprise.</p></div>
+<div class="card"><p>Contrairement à un chatbot généraliste, il s’appuie sur <b>les procédures et tickets de l’entreprise</b>, et un contrôle vérifie les réponses avant envoi.</p></div>
+<div class="card"><p><b>Modèle « ERP » :</b> un même produit, personnalisable sur abonnement (catégories, modules, langues français/arabe/anglais, logo), avec un espace sécurisé par entreprise.</p></div>
+</div>
+<div class="note">L’originalité vient de la valeur ajoutée (gain de temps, solutions réutilisées, personnalisation), pas uniquement de l’utilisation de l’IA.</div>
+</div></div></section>
+
+<section id="e3" style="--c:var(--c3)"><div class="w">
+<div class="head"><div class="num">3</div><div><small>Étape 3</small><h2>Choisir et justifier l’approche IA</h2></div></div>
+<div class="band tint">
+<span class="pill">Choix : multi-agents + RAG</span>
+<div class="scroll"><table>
+<tr><th>Approche</th><th>Quand l’utiliser ?</th></tr>
+<tr><td>Agent IA</td><td>Une mission nécessitant de choisir des actions ou d’utiliser des outils.</td></tr>
+<tr><td>RAG</td><td>Rechercher des informations dans des sources externes, puis les transmettre au modèle pour générer une réponse contextualisée.</td></tr>
+<tr><td>Multi-agents</td><td>Plusieurs missions spécialisées nécessitant une coordination entre agents.</td></tr>
+<tr><td>Combinaison</td><td>Besoin simultané de connaissances spécifiques et d’actions ou de collaboration.</td></tr>
+</table></div>
+<div class="grid g2">
+<div class="card"><h3>Pourquoi le RAG</h3><p>Les solutions doivent venir des connaissances propres à l’entreprise (tickets résolus, procédures, fiches techniques). Un modèle seul ne connaît pas ces documents et pourrait inventer une réponse.</p></div>
+<div class="card"><h3>Pourquoi plusieurs agents</h3><p>Trois missions distinctes à coordonner : l’<b>agent de tri</b> (catégorie, priorité, affectation), l’<b>agent de résolution</b> (propose la solution) et l’<b>agent contrôleur</b> (vérifie la solution, les délais et l’escalade).</p></div>
+</div>
+<div class="note"><b>Limite :</b> un agent unique resterait possible pour une petite entreprise si la coordination n’apporte pas de gain suffisant.</div>
+</div></div></section>
+
+<section id="e4" style="--c:var(--c4)"><div class="w">
+<div class="head"><div class="num">4</div><div><small>Étape 4</small><h2>Données, connaissances et outils</h2></div></div>
+<div class="band tint">
+<div class="grid g2">
+<div class="card"><h3>Modèle IA</h3><p>Un modèle de langage (par exemple GPT ou Gemini) pour comprendre, classer et rédiger les réponses.</p></div>
+<div class="card"><h3>Outils</h3><p>Consultation de la base des tickets, recherche documentaire (RAG), envoi de notifications (e-mail ou application), et éventuellement un outil de statistiques pour le tableau de bord.</p></div>
+</div>
+<div class="scroll"><table>
+<tr><th>Données</th><th>Source</th><th>Utilité</th></tr>
+<tr><td>Description du problème, urgence, demandeur</td><td>Formulaire du ticket (employé)</td><td>Comprendre la demande</td></tr>
+<tr><td>Catégories, priorités, délais, organisation</td><td>Paramétrage de l’entreprise</td><td>Adapter l’application à chaque entreprise</td></tr>
+<tr><td>Tickets résolus, procédures, fiches techniques</td><td>Base de connaissances (RAG)</td><td>Proposer des solutions fiables</td></tr>
+<tr><td>Techniciens, charge de travail, matériel</td><td>Base de l’entreprise</td><td>Affecter le bon technicien</td></tr>
+</table></div>
+<div class="note">Principe : identifier les ressources nécessaires à chaque fonctionnalité, sans imposer une technologie inutile.</div>
+</div></div></section>
+
+<section id="e5" style="--c:var(--c5)"><div class="w">
+<div class="head"><div class="num">5</div><div><small>Étape 5</small><h2>Schéma de fonctionnement</h2></div></div>
+<div class="band tint">
+<div class="flow">
+<div class="node" style="--n:var(--c1)"><b>Entrées</b><p>Description du problème, catégorie éventuelle, urgence, demandeur.</p></div><div class="arrow">↓</div>
+<div class="node" style="--n:var(--c2)"><b>Agent de tri</b><p>Lit le ticket, consulte les règles de l’entreprise et fixe la catégorie, la priorité et le technicien conseillé.</p></div><div class="arrow">↓</div>
+<div class="node" style="--n:var(--c3)"><b>Agent de résolution</b><p>Recherche les tickets similaires et les procédures (RAG) et propose une solution.</p></div><div class="arrow">↓</div>
+<div class="node" style="--n:var(--c4)"><b>Agent contrôleur</b><p>Compare la solution aux sources, vérifie les délais. Renvoie à l’agent de résolution si nécessaire, ou escalade si le ticket est critique.</p></div><div class="arrow">↓</div>
+<div class="node" style="--n:var(--c6)"><b>Validation humaine (technicien)</b><p>Le technicien valide avant toute action importante.</p></div><div class="arrow">↓</div>
+<div class="node" style="--n:var(--c7)"><b>Résultat</b><p>Ticket classé, solution proposée et résolue, puis enregistrée dans la base de connaissances.</p></div>
+</div>
+</div></div></section>
+
+<section id="e6" style="--c:var(--c6)"><div class="w">
+<div class="head"><div class="num">6</div><div><small>Étape 6</small><h2>Scénario concret d’utilisation</h2></div></div>
+<div class="band tint">
+<p style="margin-bottom:16px">Un employé signale une panne de connexion Internet (données fictives).</p>
+<ol class="steps">
+<li><span>1</span><div>L’employé saisit : « Je n’arrive plus à me connecter au réseau depuis ce matin. »</div></li>
+<li><span>2</span><div>L’agent de tri classe le ticket <b>Infrastructure › Réseau › Problème de connexion</b>, priorité <b>Haute</b>, et conseille le technicien réseau disponible.</div></li>
+<li><span>3</span><div>L’agent de résolution retrouve 3 tickets semblables résolus et propose : redémarrer le switch de l’étage, puis vérifier le câble. L’agent contrôleur vérifie que la solution vient d’une procédure de l’entreprise et que le délai est respecté.</div></li>
+<li><span>4</span><div>Le technicien valide et applique la solution. Le ticket passe à « Résolu » et la solution est ajoutée à la base de connaissances.</div></li>
+</ol>
+<div class="result"><b>Résultat :</b> Ticket n°1024 : Réseau, priorité Haute. Solution suggérée : redémarrer le switch de l’étage puis vérifier le câble. Délai de résolution restant : 2 h.</div>
+</div></div></section>
+
+<section id="e7" style="--c:var(--c7)"><div class="w">
+<div class="head"><div class="num">7</div><div><small>Étape 7</small><h2>Contraintes et responsabilité</h2></div></div>
+<div class="band tint">
+<div class="grid g2">
+<div class="card"><h3>Contrainte technique et économique</h3><p>Les appels répétés aux modèles IA augmentent les coûts, surtout avec beaucoup de tickets par jour.</p><p style="margin-top:8px"><b>Mesures :</b> ne pas relancer l’IA sur un ticket déjà classé, réutiliser les solutions validées et ne régénérer que le nécessaire.</p><p style="margin-top:8px">La qualité dépend aussi de la base de connaissances : au démarrage, l’application propose des solutions standard, puis s’améliore avec chaque ticket résolu.</p></div>
+<div class="card"><h3>Enjeu éthique</h3><p>Une mauvaise priorité ou une solution erronée peut retarder un service critique ou provoquer une panne. Les données des employés et des entreprises sont sensibles.</p><p style="margin-top:8px"><b>Mesures :</b></p>
+<ul><li>validation humaine avant toute action importante</li><li>l’agent contrôleur compare toujours la solution aux sources</li><li>signalement des informations manquantes plutôt qu’une invention</li><li>espaces séparés par entreprise, accès par rôles, conformité à la loi tunisienne sur les données personnelles</li><li>l’IA aide à décider, elle ne sert pas à surveiller les employés</li></ul></div>
+</div>
+</div></div></section>
+
+<section id="bonus" style="--c:var(--c1)"><div class="w">
+<div class="head"><div class="num" style="font-size:1.4rem">€</div><div><small>Bonus</small><h2>Modèle économique</h2></div></div>
+<div class="band tint">
+<div class="grid">
+<div class="card" style="border-color:var(--c2)"><h3>Abonnement mensuel</h3><p>Par entreprise, selon le nombre d’utilisateurs : offre de base (tickets, tableau de bord) et offre avancée (IA, statistiques, alertes).</p></div>
+<div class="card" style="border-color:var(--c3)"><h3>Personnalisation payante</h3><p>Comme un ERP : catégories, règles, logo, langues et connexion avec les outils existants de l’entreprise.</p></div>
+<div class="card" style="border-color:var(--c4)"><h3>Fidélité</h3><p>Une fois paramétrée, l’entreprise garde son historique dans TicketWise, ce qui favorise la fidélité.</p></div>
+</div>
+</div></div></section>
+</main>
+
+<footer><div class="w"><b>TicketWise</b> · Projet réalisé par <b>Malak Sboui</b> · ESSECT · Digital Marketing</div></footer>
+</body>
+</html>
